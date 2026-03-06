@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>donation.web</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+    header {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 2.5rem;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 700px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 14px 24px;
+      background: white;
+      color: #1d4ed8;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #111827;
+    }
+    .section {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .donation-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .donation-options button,
+    .form button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .donation-options button:hover,
+    .form button:hover {
+      background: #1d4ed8;
+    }
+    .form {
+      display: grid;
+      gap: 14px;
+      max-width: 500px;
+    }
+    .form input, .form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #111827;
+      color: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>donation.web</h1>
+    <p>Together, small acts of kindness can create meaningful change. Support communities, fund important causes, and help make a difference.</p>
+    <a href="#donate" class="btn">Donate Now</a>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <h3>Food Support</h3>
+        <p>Help provide meals and essential nutrition to families facing hardship.</p>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <p>Support school supplies, scholarships, and learning opportunities for children.</p>
+      </div>
+      <div class="card">
+        <h3>Medical Aid</h3>
+        <p>Contribute to healthcare assistance, medicine access, and emergency support.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About This Website</h2>
+      <p>This is a simple donation-style website layout. You can customize it for a real charity, fundraiser, school project, or community support page.</p>
+    </section>
+
+    <section class="section" id="donate">
+      <h2>Choose Your Donation</h2>
+      <p>Select an amount to show support:</p>
+      <div class="donation-options">
+        <button onclick="selectDonation(10)">$10</button>
+        <button onclick="selectDonation(25)">$25</button>
+        <button onclick="selectDonation(50)">$50</button>
+        <button onclick="selectDonation(100)">$100</button>
+      </div>
+      <p id="selectedAmount">No donation amount selected yet.</p>
+    </section>
+
+    <section class="section">
+      <h2>Contact / Support Form</h2>
+      <form class="form" onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your name" required />
+        <input type="email" placeholder="Your email" required />
+        <textarea rows="5" placeholder="Message or note"></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p id="formMessage"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 donation.web — Built with care.</p>
+  </footer>
+
+  <script>
+    function selectDonation(amount) {
+      document.getElementById('selectedAmount').textContent = 'Selected donation amount: $' + amount;
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      document.getElementById('formMessage').textContent = 'Thank you! Your message has been sent.';
+    }
+  </script>
+</body>
+</html>
